@@ -1,0 +1,18 @@
+# Use este arquivo se a pasta pedidos-api for a raiz do repositório.
+services:
+  - type: web
+    name: pedidos-api-victor
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "false"
+# Crie o PostgreSQL na mesma região e informe a Internal Database URL
+# no painel do Render. Prepare schema e seed conforme o README.
